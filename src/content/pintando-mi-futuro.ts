@@ -59,4 +59,37 @@ export const pintandoMiFuturo = {
       },
     ],
   },
+  galeria: {
+    titulo: "Galería y tienda solidaria",
+    obras: [
+      {
+        id: "1",
+        categoria: "Escultura",
+        nombre: "Nombre obra",
+        detalle: "Autor y materiales",
+        precio: "$100.000",
+      },
+      {
+        id: "2",
+        categoria: "Escultura",
+        nombre: "Nombre obra",
+        detalle: "Autor y materiales",
+        precio: "$100.000",
+      },
+      {
+        id: "3",
+        categoria: "Escultura",
+        nombre: "Nombre obra",
+        detalle: "Autor y materiales",
+        precio: "$100.000",
+      },
+      {
+        id: "4",
+        categoria: "Escultura",
+        nombre: "Nombre obra",
+        detalle: "Autor y materiales",
+        precio: "$100.000",
+      },
+    ],
+  },
 } as const;

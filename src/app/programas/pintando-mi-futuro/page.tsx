@@ -2,6 +2,7 @@ import Hero from "@/features/pintando-mi-futuro/Hero";
 import QueEs from "@/features/pintando-mi-futuro/QueEs";
 import Pilares from "@/features/pintando-mi-futuro/Pilares";
 import ComoFunciona from "@/features/pintando-mi-futuro/ComoFunciona";
+import Galeria from "@/features/pintando-mi-futuro/Galeria";
 
 export default function PintandoMiFuturo() {
   return (
@@ -10,6 +11,7 @@ export default function PintandoMiFuturo() {
       <QueEs />
       <Pilares />
       <ComoFunciona />
+      <Galeria />
     </main>
   );
 }
