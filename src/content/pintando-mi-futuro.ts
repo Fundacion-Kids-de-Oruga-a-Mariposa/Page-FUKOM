@@ -37,4 +37,26 @@ export const pintandoMiFuturo = {
       },
     ],
   },
+  comoFunciona: {
+    titulo: "Cómo funciona",
+    pasos: [
+      {
+        numero: "01",
+        destacado: "Talleres de construcción de arte:",
+        texto: "2 sábados al mes.",
+      },
+      {
+        numero: "02",
+        destacado: "Asesorías de matemáticas",
+        texto:
+          "por grupo de edad y nivel escolar, con profesores de matemáticas de la Universidad Distrital.",
+      },
+      {
+        numero: "03",
+        destacado: "",
+        texto:
+          "La administración integral de la vida se trabaja cada sábado junto con la formación espiritual, con papás, abuelas y cuidadores.",
+      },
+    ],
+  },
 } as const;
