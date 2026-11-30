@@ -12,4 +12,29 @@ export const pintandoMiFuturo = {
     enlaceTexto: "Conozca más sobre el programa:",
     enlace: { texto: "Consultar aquí", href: "#" },
   },
+  pilares: {
+    titulo: "Pilares",
+    items: [
+      {
+        titulo: "Matemáticas con sentido y diversidad",
+        descripcion:
+          "Pensamiento matemático con inteligencias múltiples y aprendizaje experiencial.",
+      },
+      {
+        titulo: "Arte cinético como medio educativo",
+        descripcion:
+          "Esculturas en movimiento para aplicar conceptos matemáticos y científicos.",
+      },
+      {
+        titulo: "Administración integral de la vida",
+        descripcion:
+          "Valores, liderazgo, autocuidado, vocación y proyecto de vida.",
+      },
+      {
+        titulo: "Proyección educativa",
+        descripcion:
+          "Habilidades creativas, técnicas y emprendedoras con obras con potencial de exhibición.",
+      },
+    ],
+  },
 } as const;
