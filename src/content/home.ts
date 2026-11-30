@@ -126,7 +126,7 @@ export const home = {
         descripcion:
           "Fortalecemos las matemáticas y el pensamiento lógico con actividades para la vida diaria.",
         destacado: false,
-        href: "#",
+        href: "/programas/fukomath",
       },
       {
         titulo: "Fukom en la mesa",
