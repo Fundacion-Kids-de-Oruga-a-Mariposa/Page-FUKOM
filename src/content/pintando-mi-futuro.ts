@@ -92,4 +92,9 @@ export const pintandoMiFuturo = {
       },
     ],
   },
+  cierre: {
+    titulo: "¡Ayúdanos a abrir sus alas!",
+    donar: { texto: "Donar", href: "/donaciones" },
+    voluntario: { texto: "Quiero ser voluntario", href: "#" },
+  },
 } as const;
