@@ -53,9 +53,9 @@ export const pintandoMiFuturo = {
       },
       {
         numero: "03",
-        destacado: "",
+        destacado: "La administración integral de la vida",
         texto:
-          "La administración integral de la vida se trabaja cada sábado junto con la formación espiritual, con papás, abuelas y cuidadores.",
+          "se trabaja cada sábado junto con la formación espiritual, con papás, abuelas y cuidadores.",
       },
     ],
   },
