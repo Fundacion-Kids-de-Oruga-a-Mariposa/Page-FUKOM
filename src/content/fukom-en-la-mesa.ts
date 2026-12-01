@@ -50,4 +50,24 @@ export const fukomEnLaMesa = {
       "Acompañamiento integral a la niñez y juventud",
     ],
   },
+  comoFunciona: {
+    titulo: "Cómo funciona",
+    pasos: [
+      {
+        numero: "01",
+        texto:
+          "Identificamos las realidades y el contexto nutricional y familiar de cada niño. Escuchar y comprender, no juzgar.",
+      },
+      {
+        numero: "02",
+        texto:
+          "A través del acto de compartir promovemos el autocuidado, la convivencia y los valores.",
+      },
+      {
+        numero: "03",
+        texto:
+          "Con bienestar físico y emocional, niñas, niños y jóvenes usan su energía para aprender y aportar a sus familias.",
+      },
+    ],
+  },
 } as const;
