@@ -15,4 +15,29 @@ export const fukomEnLaMesa = {
     enlaceTexto: "Conozca más sobre el programa:",
     enlace: { texto: "Consultar aquí", href: "#" },
   },
+  pilares: {
+    titulo: "Pilares",
+    items: [
+      {
+        titulo: "De entregar comida a educar en la mesa",
+        descripcion:
+          "Cada encuentro fortalece alimentación, autocuidado, convivencia y responsabilidad.",
+      },
+      {
+        titulo: "Hábitos saludables y autocuidado",
+        descripcion:
+          "Higiene, nutrición y rutinas saludables que van de la mesa del sábado a la vida diaria.",
+      },
+      {
+        titulo: "La familia en el centro",
+        descripcion:
+          "Las familias se reconocen protagonistas de su bienestar y del desarrollo de sus hijos.",
+      },
+      {
+        titulo: "De actividad aislada a el núcleo pedagógico",
+        descripcion:
+          "La mesa se conecta con los demás procesos educativos de la Fundación.",
+      },
+    ],
+  },
 } as const;
