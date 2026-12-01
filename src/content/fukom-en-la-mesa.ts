@@ -70,4 +70,9 @@ export const fukomEnLaMesa = {
       },
     ],
   },
+  cierre: {
+    titulo: "¡Siempre hay un lugar en nuestra mesa!",
+    donar: { texto: "Donar", href: "/donaciones" },
+    voluntario: { texto: "Quiero ser voluntario", href: "#" },
+  },
 } as const;
