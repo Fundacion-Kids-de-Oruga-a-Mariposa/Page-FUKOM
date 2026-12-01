@@ -40,4 +40,14 @@ export const fukomEnLaMesa = {
       },
     ],
   },
+  promueve: {
+    titulo: "Qué promueve",
+    items: [
+      "Seguridad alimentaria y nutricional",
+      "Integración familiar y comunitaria",
+      "Espacios seguros de alimentación y convivencia.",
+      "Bienestar físico y emocional",
+      "Acompañamiento integral a la niñez y juventud",
+    ],
+  },
 } as const;
