@@ -38,4 +38,15 @@ export const fukomVida = {
       },
     ],
   },
+  promueve: {
+    titulo: "Qué promueve",
+    items: [
+      "Formación espiritual",
+      "Administración integral de la vida",
+      "Principios y valores cristianos",
+      "Desarrollo del carácter",
+      "Amor por Dios y por el prójimo",
+      "Construcción de propósito de vida",
+    ],
+  },
 } as const;
