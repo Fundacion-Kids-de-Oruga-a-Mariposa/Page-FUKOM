@@ -13,4 +13,29 @@ export const fukomVida = {
     enlaceTexto: "Conozca más sobre el programa:",
     enlace: { texto: "Consultar aquí", href: "#" },
   },
+  pilares: {
+    titulo: "Pilares",
+    items: [
+      {
+        titulo: "Resiliencia, esperanza y propósito",
+        descripcion:
+          "Espacios de reflexión para preguntarse quién soy, qué sentido quiero darle a mi vida y cómo puedo aportar a ello.",
+      },
+      {
+        titulo: "Valores de la vida cotidiana",
+        descripcion:
+          "Enseñanzas bíblicas, encuentros de convivencia y experiencias formativas para poner los valores en práctica.",
+      },
+      {
+        titulo: "La familia es la red de acompañamiento",
+        descripcion:
+          "Madres, padres, abuelos y cuidadores participan en la formación y la continúan en casa.",
+      },
+      {
+        titulo: "Identidad, carácter y servicio",
+        descripcion:
+          "Jóvenes con identidad, resiliencia, vocación de liderazgo y disposición de servicio.",
+      },
+    ],
+  },
 } as const;
