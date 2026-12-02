@@ -72,4 +72,9 @@ export const fukomVida = {
       },
     ],
   },
+  cierre: {
+    titulo: "¡Acompáñalos a encontrar su propósito!",
+    donar: { texto: "Donar", href: "/donaciones" },
+    voluntario: { texto: "Quiero ser voluntario", href: "#" },
+  },
 } as const;
