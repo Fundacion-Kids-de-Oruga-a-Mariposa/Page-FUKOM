@@ -2,6 +2,7 @@ import Hero from "@/features/fukom-vida/Hero";
 import QueEs from "@/features/fukom-vida/QueEs";
 import Pilares from "@/features/fukom-vida/Pilares";
 import Promueve from "@/features/fukom-vida/Promueve";
+import ComoFunciona from "@/features/fukom-vida/ComoFunciona";
 
 export default function FukomVida() {
   return (
@@ -10,6 +11,7 @@ export default function FukomVida() {
       <QueEs />
       <Pilares />
       <Promueve />
+      <ComoFunciona />
     </main>
   );
 }

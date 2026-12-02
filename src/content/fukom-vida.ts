@@ -49,4 +49,27 @@ export const fukomVida = {
       "Construcción de propósito de vida",
     ],
   },
+  comoFunciona: {
+    titulo: "Cómo funciona",
+    pasos: [
+      {
+        numero: "01",
+        destacado: "Cada sábado,",
+        texto:
+          "en el tercer momento de la jornada: formación en valores, administración integral de la vida y espiritualidad.",
+      },
+      {
+        numero: "02",
+        destacado: "Enseñanzas bíblicas,",
+        texto:
+          "actividades lúdicas, encuentros formativos y experiencias de convivencia.",
+      },
+      {
+        numero: "03",
+        destacado: "Con la familia:",
+        texto:
+          "padres, abuelas y cuidadores participan, con talleres simultáneos de pautas de crianza y prevención de riesgos.",
+      },
+    ],
+  },
 } as const;
