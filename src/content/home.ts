@@ -140,7 +140,7 @@ export const home = {
         descripcion:
           "Acompañamos a niños, jóvenes y familias a descubrir sus talentos y construir su proyecto de vida.",
         destacado: false,
-        href: "#",
+        href: "/programas/fukom-vida",
       },
     ],
   },
