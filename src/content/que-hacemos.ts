@@ -173,6 +173,6 @@ export const queHacemos = {
     descripcion:
       "Ofrecemos a las organizaciones proyectos, consultorias, formación y voluntariado corporativo.",
     boton: "Ver servicios",
-    href: "#",
+    href: "/servicios",
   },
 } as const;
