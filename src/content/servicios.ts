@@ -39,4 +39,40 @@ export const servicios = {
       },
     ],
   },
+  contacto: {
+    titulo: "Cuéntanos sobre tu proyecto",
+    descripcion:
+      "Cuéntanos qué te gustaría construir con FUKOM. Revisaremos tu solicitud y te contactaremos para explorar cómo podemos trabajar juntos.",
+    formulario: {
+      nombre: "Nombre completo*",
+      cargo: "Cargo",
+      organizacion: "Organización",
+      correo: "Correo*",
+      telefono: "Teléfono / WhatsApp*",
+      telefonoEjemplo: "+57",
+      seleccion: "Servicio de interés*",
+      // TEMPORAL: opciones tomadas de la lista de servicios; confirmar con la fundación.
+      opciones: [
+        "Proyectos conjuntos",
+        "Consultoría y transferencia metodológica",
+        "Formación y capacitaciones",
+        "Voluntariado corporativo",
+        "Prácticas y formación especializada",
+      ],
+      mensaje: "Mensaje",
+      consentimiento: {
+        antes: "Acepto la política de ",
+        enlace: "tratamiento de datos personales.",
+        href: "#",
+      },
+      enviar: "Enviar",
+      // TEMPORAL: mensajes de error no definidos en el diseño.
+      errores: {
+        requerido: "Este campo es obligatorio.",
+        correo: "Escribe un correo válido.",
+        telefono: "Escribe un teléfono válido.",
+        consentimiento: "Debes aceptar la política para continuar.",
+      },
+    },
+  },
 } as const;
