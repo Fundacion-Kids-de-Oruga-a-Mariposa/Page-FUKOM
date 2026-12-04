@@ -5,12 +5,12 @@ export const fukomVida = {
       "Formación espiritual y en valores para niños, niñas, jóvenes y sus familias para construir propósito y esperanza.",
   },
   queEs: {
-    titulo: "Qué es",
+    titulo: "¿Qué es?",
     parrafos: [
-      "FUKOM VIDA es el programa de formación espiritual e iglesia infantil de la Fundación. Acompaña a niños, niñas y jóvenes en el fortalecimiento de valores, principios y propósito de vida, con la dimensión espiritual como parte esencial del desarrollo humano.",
+      "FUKOM vida es el programa de formación espiritual e iglesia infantil de la Fundación. Acompaña a niños, niñas y jóvenes en el fortalecimiento de valores, principios y propósito de vida, con la dimensión espiritual como parte esencial del desarrollo humano.",
       "A través de enseñanzas bíblicas, actividades lúdicas, encuentros formativos y experiencias de convivencia, los participantes fortalecen su identidad, su carácter y su relación con Dios, para vivir con esperanza, responsabilidad y servicio hacia los demás.",
     ],
-    enlaceTexto: "Conozca más sobre el programa:",
+    enlaceTexto: "Conoce más sobre el programa:",
     enlace: { texto: "Consultar aquí", href: "#" },
   },
   pilares: {
@@ -39,7 +39,7 @@ export const fukomVida = {
     ],
   },
   promueve: {
-    titulo: "Qué promueve",
+    titulo: "¿Qué promueve?",
     items: [
       "Formación espiritual",
       "Administración integral de la vida",
@@ -50,7 +50,7 @@ export const fukomVida = {
     ],
   },
   comoFunciona: {
-    titulo: "Cómo funciona",
+    titulo: "¿Cómo funciona?",
     pasos: [
       {
         numero: "01",
