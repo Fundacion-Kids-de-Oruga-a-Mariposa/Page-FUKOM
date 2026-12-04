@@ -6,7 +6,7 @@ export const pintandoMiFuturo = {
   },
   queEs: {
     etiqueta: "Programa insignia",
-    titulo: "Qué es",
+    titulo: "¿Qué es?",
     descripcion:
       "Piπtando mi Futuro es el proyecto insignia de innovación educativa de FUKOM. Integra las matemáticas, la metodología STEAM, el arte cinético y la administración integral de la vida para fortalecer el pensamiento crítico y la construcción de proyectos de vida. Los participantes relacionan conceptos de geometría, lógica, física, creatividad y expresión artística con los desafíos reales de su entorno.",
     enlaceTexto: "Conozca más sobre el programa:",
@@ -38,7 +38,7 @@ export const pintandoMiFuturo = {
     ],
   },
   comoFunciona: {
-    titulo: "Cómo funciona",
+    titulo: "¿Cómo funciona?",
     pasos: [
       {
         numero: "01",
