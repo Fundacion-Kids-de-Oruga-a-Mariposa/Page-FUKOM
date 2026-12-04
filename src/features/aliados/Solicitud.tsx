@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { aliados } from "@/content/aliados";
-import FormularioAlianza from "@/features/aliados/FormularioAlianza";
+import FormularioContacto from "@/components/shared/FormularioContacto";
 
-const { titulo, descripcion } = aliados.solicitud;
+const { titulo, descripcion, formulario } = aliados.solicitud;
 
 export default function Solicitud() {
   return (
@@ -51,7 +51,7 @@ export default function Solicitud() {
         </div>
       </div>
 
-      <FormularioAlianza />
+      <FormularioContacto formulario={formulario} prefijo="alianza" />
     </section>
   );
 }

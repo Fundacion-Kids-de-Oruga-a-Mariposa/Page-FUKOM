@@ -2,10 +2,26 @@
 
 import { useState, type ReactNode, type SubmitEvent } from "react";
 import Image from "next/image";
-import { aliados } from "@/content/aliados";
 
-const { formulario } = aliados.solicitud;
-const { errores: mensajes, consentimiento } = formulario;
+export type TextosFormulario = {
+  nombre: string;
+  cargo: string;
+  organizacion: string;
+  correo: string;
+  telefono: string;
+  telefonoEjemplo: string;
+  seleccion: string;
+  opciones: readonly string[];
+  mensaje: string;
+  consentimiento: { antes: string; enlace: string; href: string };
+  enviar: string;
+  errores: {
+    requerido: string;
+    correo: string;
+    telefono: string;
+    consentimiento: string;
+  };
+};
 
 type Errores = Partial<Record<string, string>>;
 
@@ -16,11 +32,13 @@ const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const telefonoValido = /^\+?[\d\s-]{7,15}$/;
 
 function Campo({
+  prefijo,
   nombre,
   etiqueta,
   error,
   children,
 }: {
+  prefijo: string;
   nombre: string;
   etiqueta: string;
   error?: string;
@@ -29,14 +47,14 @@ function Campo({
   return (
     <div className="flex flex-1 flex-col gap-2">
       <label
-        htmlFor={`alianza-${nombre}`}
+        htmlFor={`${prefijo}-${nombre}`}
         className="text-base/5 font-semibold text-neutral-1000"
       >
         {etiqueta}
       </label>
       {children}
       {error && (
-        <p id={`alianza-${nombre}-error`} className="text-sm/4 text-red">
+        <p id={`${prefijo}-${nombre}-error`} className="text-sm/4 text-red">
           {error}
         </p>
       )}
@@ -44,14 +62,23 @@ function Campo({
   );
 }
 
-export default function FormularioAlianza() {
+export default function FormularioContacto({
+  formulario,
+  prefijo,
+}: {
+  formulario: TextosFormulario;
+  prefijo: string;
+}) {
+  const { errores: mensajes, consentimiento } = formulario;
   const [errores, setErrores] = useState<Errores>({});
 
   const propiedades = (nombre: string) => ({
-    id: `alianza-${nombre}`,
+    id: `${prefijo}-${nombre}`,
     name: nombre,
     "aria-invalid": errores[nombre] ? true : undefined,
-    "aria-describedby": errores[nombre] ? `alianza-${nombre}-error` : undefined,
+    "aria-describedby": errores[nombre]
+      ? `${prefijo}-${nombre}-error`
+      : undefined,
     className: `${estiloCampo} ${
       errores[nombre] ? "border-red" : "border-neutral-200"
     }`,
@@ -70,7 +97,7 @@ export default function FormularioAlianza() {
     if (!valor("telefono")) nuevos.telefono = mensajes.requerido;
     else if (!telefonoValido.test(valor("telefono")))
       nuevos.telefono = mensajes.telefono;
-    if (!valor("tipoAlianza")) nuevos.tipoAlianza = mensajes.requerido;
+    if (!valor("seleccion")) nuevos.seleccion = mensajes.requerido;
     if (!datos.get("consentimiento"))
       nuevos.consentimiento = mensajes.consentimiento;
 
@@ -96,6 +123,7 @@ export default function FormularioAlianza() {
     >
       <div className="flex flex-col gap-6">
         <Campo
+          prefijo={prefijo}
           nombre="nombre"
           etiqueta={formulario.nombre}
           error={errores.nombre}
@@ -104,14 +132,18 @@ export default function FormularioAlianza() {
         </Campo>
 
         <div className="flex gap-6">
-          <Campo nombre="cargo" etiqueta={formulario.cargo}>
+          <Campo prefijo={prefijo} nombre="cargo" etiqueta={formulario.cargo}>
             <input
               type="text"
               autoComplete="organization-title"
               {...propiedades("cargo")}
             />
           </Campo>
-          <Campo nombre="organizacion" etiqueta={formulario.organizacion}>
+          <Campo
+            prefijo={prefijo}
+            nombre="organizacion"
+            etiqueta={formulario.organizacion}
+          >
             <input
               type="text"
               autoComplete="organization"
@@ -121,6 +153,7 @@ export default function FormularioAlianza() {
         </div>
 
         <Campo
+          prefijo={prefijo}
           nombre="correo"
           etiqueta={formulario.correo}
           error={errores.correo}
@@ -130,6 +163,7 @@ export default function FormularioAlianza() {
 
         <div className="flex items-start gap-6">
           <Campo
+            prefijo={prefijo}
             nombre="telefono"
             etiqueta={formulario.telefono}
             error={errores.telefono}
@@ -142,18 +176,19 @@ export default function FormularioAlianza() {
             />
           </Campo>
           <Campo
-            nombre="tipoAlianza"
-            etiqueta={formulario.tipoAlianza}
-            error={errores.tipoAlianza}
+            prefijo={prefijo}
+            nombre="seleccion"
+            etiqueta={formulario.seleccion}
+            error={errores.seleccion}
           >
             <div className="relative">
               <select
                 defaultValue=""
-                {...propiedades("tipoAlianza")}
-                className={`${propiedades("tipoAlianza").className} appearance-none pr-10`}
+                {...propiedades("seleccion")}
+                className={`${propiedades("seleccion").className} appearance-none pr-10`}
               >
                 <option value="" />
-                {formulario.tiposAlianza.map((tipo) => (
+                {formulario.opciones.map((tipo) => (
                   <option key={tipo} value={tipo}>
                     {tipo}
                   </option>
@@ -170,7 +205,7 @@ export default function FormularioAlianza() {
           </Campo>
         </div>
 
-        <Campo nombre="mensaje" etiqueta={formulario.mensaje}>
+        <Campo prefijo={prefijo} nombre="mensaje" etiqueta={formulario.mensaje}>
           <textarea rows={1} {...propiedades("mensaje")} />
         </Campo>
       </div>
@@ -179,13 +214,13 @@ export default function FormularioAlianza() {
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2.5">
             <input
-              id="alianza-consentimiento"
+              id={`${prefijo}-consentimiento`}
               name="consentimiento"
               type="checkbox"
               aria-invalid={errores.consentimiento ? true : undefined}
               aria-describedby={
                 errores.consentimiento
-                  ? "alianza-consentimiento-error"
+                  ? `${prefijo}-consentimiento-error`
                   : undefined
               }
               className={`size-5 shrink-0 cursor-pointer appearance-none rounded-4 border bg-white bg-center bg-no-repeat checked:bg-[url('/icons/check.svg')] ${
@@ -193,7 +228,7 @@ export default function FormularioAlianza() {
               }`}
             />
             <label
-              htmlFor="alianza-consentimiento"
+              htmlFor={`${prefijo}-consentimiento`}
               className="text-sm/4 text-neutral-1000"
             >
               {consentimiento.antes}
@@ -203,7 +238,10 @@ export default function FormularioAlianza() {
             </label>
           </div>
           {errores.consentimiento && (
-            <p id="alianza-consentimiento-error" className="text-sm/4 text-red">
+            <p
+              id={`${prefijo}-consentimiento-error`}
+              className="text-sm/4 text-red"
+            >
               {errores.consentimiento}
             </p>
           )}
