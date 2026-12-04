@@ -62,4 +62,83 @@ export const unete = {
       },
     ],
   },
+  apadrina: {
+    titulo: "Apadrina una historia",
+    descripcion:
+      "Acompaña a niños, madres cabeza de familia y adultos mayores de Soacha y Ciudad Bolívar. Tu apadrinamiento lleva educación integral, autonomía y bienestar a quienes más lo necesitan.",
+    aporteTitulo: "TU APORTE FINANCIA",
+    tarjetas: [
+      {
+        titulo: "Apadrina un niño o niña FUKOM",
+        color: "rojo",
+        aporte: {
+          etiqueta: "Aporte sugerido mensual",
+          cop: "$50.000 COP",
+          usd: "15 USD",
+        },
+        items: [
+          "Cupo en talleres y refuerzo académico\n(FUKOM Matemáticas, pensamiento\nSTEAM).",
+          "Kits escolares, materiales de arte y\ntalleres de desarrollo emocional e\ninteligencias múltiples.",
+          "Experiencias culturales y refrigerios en los\ntalleres.",
+        ],
+      },
+      {
+        titulo: "Apadrina a una mamá cabeza de hogar",
+        color: "verde",
+        aporte: {
+          etiqueta: "Aporte sugerido mensual",
+          cop: "$80.000 COP",
+          usd: "20 USD",
+        },
+        items: [
+          "Talleres de artes, oficios y\nemprendimiento, con inscripción y\nmateriales.",
+          "Formación en pautas de crianza,\neconomía del hogar, autocuidado y\nliderazgo.",
+          "Capital semilla o insumos para su\nemprendimiento.",
+        ],
+      },
+      {
+        // Figma repite aquí el título de la tarjeta anterior; confirmar el texto real.
+        titulo: "Apadrina a una mamá cabeza de hogar",
+        color: "amarillo",
+        aporte: {
+          etiqueta: "Aporte sugerido mensual",
+          cop: "$80.000 COP",
+          usd: "20 USD",
+        },
+        items: [
+          "Talleres de integración, estimulación\ncognitiva y manualidades.",
+          "Kit de bienestar y autocuidado, y\nmomentos de esparcimiento en\ncomunidad.",
+          "Espacios de socialización y apoyo integral\nen bienestar.",
+        ],
+      },
+    ],
+    recibes: {
+      titulo: "Lo que recibes como padrino",
+      items: [
+        {
+          numero: "01",
+          titulo: "FICHA DE BIENVENIDA",
+          descripcion:
+            "Carta o ficha digital de tu\napadrinado, cuidando sus\ndatos sensibles.",
+        },
+        {
+          numero: "02",
+          titulo: "REPORTES DE PROGRESO",
+          descripcion:
+            "Boletín periódico con fotos,\nlogros y cartas o dibujos de\nagradecimiento.",
+        },
+        {
+          numero: "03",
+          titulo: "CERTIFICADO DE\nDONACIÓN",
+          descripcion: "Soporte legal y tributario de\ntus aportes.",
+        },
+        {
+          numero: "04",
+          titulo: "ENCUENTRO ANUAL\nFUKOM",
+          descripcion:
+            "Invitación al evento de\nrendición de cuentas con los\nlogros del año.",
+        },
+      ],
+    },
+  },
 } as const;
