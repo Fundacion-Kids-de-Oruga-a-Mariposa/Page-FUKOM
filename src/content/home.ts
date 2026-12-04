@@ -133,7 +133,7 @@ export const home = {
         descripcion:
           "Compartimos alimentos con niños y familias: una buena nutrición también ayuda a aprender.",
         destacado: false,
-        href: "#",
+        href: "/programas/fukom-en-la-mesa",
       },
       {
         titulo: "Fukom vida",
