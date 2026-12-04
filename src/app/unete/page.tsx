@@ -1,6 +1,7 @@
 import Hero from "@/features/unete/Hero";
 import Amigos from "@/features/unete/Amigos";
 import Apadrina from "@/features/unete/Apadrina";
+import Perfiles from "@/features/unete/Perfiles";
 
 export default function Unete() {
   return (
@@ -8,6 +9,7 @@ export default function Unete() {
       <Hero />
       <Amigos />
       <Apadrina />
+      <Perfiles />
     </main>
   );
 }

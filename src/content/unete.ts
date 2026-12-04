@@ -141,4 +141,37 @@ export const unete = {
       ],
     },
   },
+  perfiles: {
+    titulo: "Perfiles a Apadrinar",
+    descripcion:
+      "Detrás de cada rostro hay una historia y sueños por cumplir. Conoce a quienes puedes apadrinar y da el primer paso para acompañar su camino.",
+    boton: { texto: "Ir al formulario", href: "#formulario" },
+    // TEMPORAL: datos de relleno del diseño; se reemplazan por los perfiles reales.
+    items: [
+      {
+        id: 1,
+        categoria: "Niño FUKOM",
+        nombre: "Nombre del apadrinado",
+        detalle: "Historia corta",
+      },
+      {
+        id: 2,
+        categoria: "Niño FUKOM",
+        nombre: "Nombre del apadrinado",
+        detalle: "Historia corta",
+      },
+      {
+        id: 3,
+        categoria: "Niño FUKOM",
+        nombre: "Nombre del apadrinado",
+        detalle: "Historia corta",
+      },
+      {
+        id: 4,
+        categoria: "Niño FUKOM",
+        nombre: "Nombre del apadrinado",
+        detalle: "Historia corta",
+      },
+    ],
+  },
 } as const;
