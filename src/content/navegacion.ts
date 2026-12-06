@@ -43,7 +43,7 @@ export const columnasMenu: SeccionMenu[][] = [
       enlaces: [
         { texto: "Cómo lo hacemos", href: "/que-hacemos" },
         { texto: "Programas", href: "#" },
-        { texto: "Servicios", href: "#" },
+        { texto: "Servicios", href: "/servicios" },
       ],
     },
     {

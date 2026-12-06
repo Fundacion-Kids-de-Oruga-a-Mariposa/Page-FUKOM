@@ -118,9 +118,9 @@ export const aliados = {
       correo: "Correo*",
       telefono: "Teléfono / WhatsApp*",
       telefonoEjemplo: "+57",
-      tipoAlianza: "Tipo de alianza*",
+      seleccion: "Tipo de alianza*",
       // TEMPORAL: opciones tomadas de las modalidades de alianza; confirmar con la fundación.
-      tiposAlianza: [
+      opciones: [
         "Recursos financieros",
         "Voluntariado especializado",
         "Donación de materiales",
