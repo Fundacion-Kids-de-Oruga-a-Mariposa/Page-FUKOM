@@ -174,4 +174,32 @@ export const unete = {
       },
     ],
   },
+  contacto: {
+    titulo: "Conviértete en un Amigo FUKOM",
+    descripcion:
+      "Formulario para Amigo Empresa, Amigo Comunidad o apadrinar. Te contactaremos para dar el siguiente paso juntos.",
+    formulario: {
+      modalidad: "¿Cómo quieres unirte?*",
+      // TEMPORAL: opciones tomadas de la descripción del formulario; confirmar con la fundación.
+      opciones: ["Amigo Empresa", "Amigo Comunidad", "Apadrinar"],
+      nombre: "Nombre*",
+      organizacion: "Organización",
+      correo: "Correo*",
+      telefono: "Teléfono / WhatsApp*",
+      mensaje: "Mensaje",
+      consentimiento: {
+        antes: "Acepto la política de ",
+        enlace: "tratamiento de datos personales.",
+        href: "#",
+      },
+      enviar: "Enviar",
+      // TEMPORAL: mensajes de error no definidos en el diseño.
+      errores: {
+        requerido: "Este campo es obligatorio.",
+        correo: "Escribe un correo válido.",
+        telefono: "Escribe un teléfono válido.",
+        consentimiento: "Debes aceptar la política para continuar.",
+      },
+    },
+  },
 } as const;
