@@ -10,11 +10,17 @@ type ButtonProps = {
   onClick?: () => void;
   ariaExpanded?: boolean;
   ariaControls?: string;
+  compactoEnMovil?: boolean;
   children: ReactNode;
 };
 
-const base =
-  "inline-flex items-center gap-2.5 rounded-12 px-6 py-4 text-xl/6 font-semibold whitespace-nowrap";
+const base = "inline-flex items-center gap-2.5 rounded-12 whitespace-nowrap";
+
+const tamanos = {
+  normal: "px-6 py-4 text-xl/6 font-semibold",
+  compactoEnMovil:
+    "px-4 py-3 text-base/5 font-medium lg:px-6 lg:py-4 lg:text-xl/6 lg:font-semibold",
+};
 
 const variants: Record<Variant, string> = {
   principal: "bg-secondary text-white hover:bg-secondary-400",
@@ -30,9 +36,11 @@ export default function Button({
   onClick,
   ariaExpanded,
   ariaControls,
+  compactoEnMovil = false,
   children,
 }: ButtonProps) {
-  const classes = `${base} ${variants[variant]}`;
+  const tamano = compactoEnMovil ? tamanos.compactoEnMovil : tamanos.normal;
+  const classes = `${base} ${tamano} ${variants[variant]}`;
 
   if (href) {
     return (
