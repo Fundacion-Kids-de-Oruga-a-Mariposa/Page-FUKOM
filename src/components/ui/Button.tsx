@@ -11,6 +11,7 @@ type ButtonProps = {
   ariaExpanded?: boolean;
   ariaControls?: string;
   compactoEnMovil?: boolean;
+  className?: string;
   children: ReactNode;
 };
 
@@ -37,10 +38,11 @@ export default function Button({
   ariaExpanded,
   ariaControls,
   compactoEnMovil = false,
+  className = "",
   children,
 }: ButtonProps) {
   const tamano = compactoEnMovil ? tamanos.compactoEnMovil : tamanos.normal;
-  const classes = `${base} ${tamano} ${variants[variant]}`;
+  const classes = `${base} ${tamano} ${variants[variant]} ${className}`.trim();
 
   if (href) {
     return (
