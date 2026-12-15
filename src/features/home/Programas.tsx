@@ -38,7 +38,7 @@ export default function Programas() {
               key={titulo}
               className="flex flex-col gap-8 rounded-24 bg-white p-6 drop-shadow-[0px_1px_3px_rgba(0,0,0,0.2)] lg:flex-row lg:items-start lg:drop-shadow-none"
             >
-              <div className="aspect-[242/200] w-full shrink-0 overflow-clip rounded-20 bg-white p-1 lg:aspect-auto lg:size-44 lg:rounded-24 lg:p-3 shadow-[0px_1px_6px_1px_rgba(0,0,0,0.12),0px_0px_0px_1px_rgba(0,0,0,0.08)]">
+              <div className="aspect-242/200 w-full shrink-0 overflow-clip rounded-20 bg-white p-1 lg:aspect-auto lg:size-44 lg:rounded-24 lg:p-3 shadow-[0px_1px_6px_1px_rgba(0,0,0,0.12),0px_0px_0px_1px_rgba(0,0,0,0.08)]">
                 <div className="relative size-full overflow-clip rounded-16">
                   <Image
                     src="/images/programas/placeholder.png"
@@ -86,7 +86,7 @@ export default function Programas() {
         </div>
       </div>
 
-      <div className="relative flex items-end bg-secondary py-5 pl-[124px] pr-5 lg:px-[140px]">
+      <div className="relative flex items-end bg-secondary py-5 pl-31 pr-5 lg:px-35">
         <p className="flex-1 text-2xl/8 font-semibold text-white lg:text-[40px]/[50px] lg:font-bold">
           {invitacion}
         </p>
@@ -95,7 +95,7 @@ export default function Programas() {
           alt=""
           width={95}
           height={132}
-          className="absolute left-[19px] top-[-34px] h-auto w-[99px] lg:left-[39.5px] lg:top-[-41.5px] lg:w-[95px]"
+          className="absolute left-4.75 -top-8.5 h-auto w-24.75 lg:left-[39.5px] lg:top-[-41.5px] lg:w-23.75"
         />
       </div>
     </section>
