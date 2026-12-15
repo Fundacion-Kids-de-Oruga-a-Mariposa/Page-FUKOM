@@ -41,20 +41,25 @@ const estilos = {
 
 export default function Metodologia() {
   return (
-    <section className="flex flex-col gap-10 p-10">
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col gap-3">
-          <p className="text-2xl/8 font-medium text-neutral-800">{contexto}</p>
-          <h2 className="font-heading text-[56px]/16 font-extrabold text-neutral-1000">
+    <section className="flex flex-col gap-6 px-6 lg:gap-10 lg:p-10">
+      <div className="flex flex-col gap-4 lg:gap-5">
+        <div className="flex flex-col gap-4 lg:gap-3">
+          <p className="text-xl/6 font-medium text-neutral-1000 lg:text-2xl/8 lg:text-neutral-800">
+            {contexto}
+          </p>
+          <h2 className="font-heading text-[32px]/10 font-extrabold text-neutral-1000 lg:text-[56px]/16">
             {titulo}
           </h2>
         </div>
-        <p className="text-[28px]/9 font-medium text-[#858585]">
+        <p className="text-base/5 font-normal text-neutral-900 lg:text-[28px]/9 lg:font-medium lg:text-[#858585]">
           {descripcion}
         </p>
       </div>
 
-      <div className="relative aspect-[1360/156] w-full" aria-hidden="true">
+      <div
+        className="relative hidden aspect-1360/156 w-full lg:block"
+        aria-hidden="true"
+      >
         {trayectoria.map(({ src, x, y, w, h }) => (
           <Image
             key={src}
@@ -74,12 +79,12 @@ export default function Metodologia() {
       </div>
 
       {
-        <div className="flex items-center gap-10">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
           {etapas.map(({ etapa, categoria, titulo, descripcion }, i) => (
             <article
               key={etapa}
               className={`flex flex-1 overflow-clip rounded-24 bg-white shadow-[0px_1px_6px_1px_rgba(0,0,0,0.12),0px_0px_0px_1px_rgba(0,0,0,0.08)] ${
-                i === 0 ? "self-stretch" : ""
+                i === 0 ? "lg:self-stretch" : ""
               }`}
             >
               <div className={`w-6 shrink-0 ${estilos[etapa].fondo}`} />
@@ -90,10 +95,12 @@ export default function Metodologia() {
                   {categoria}
                 </span>
                 <div className="flex flex-col gap-3 text-neutral-1000">
-                  <h3 className="font-heading text-[28px]/8 font-normal">
+                  <h3 className="font-heading text-xl/6 font-normal lg:text-[28px]/8">
                     {titulo}
                   </h3>
-                  <p className="text-xl/6 font-normal">{descripcion}</p>
+                  <p className="text-base/5 font-normal lg:text-xl/6">
+                    {descripcion}
+                  </p>
                 </div>
               </div>
             </article>
