@@ -10,8 +10,11 @@ const franjas = {
 
 export default function MisionVision() {
   return (
-    <section id="mision-vision" className="flex items-center gap-6 p-10">
-      <div className="flex flex-1 flex-col justify-center gap-6">
+    <section
+      id="mision-vision"
+      className="flex flex-col gap-4 px-6 lg:flex-row lg:items-center lg:gap-6 lg:p-10"
+    >
+      <div className="flex flex-col justify-center gap-4 lg:flex-1 lg:gap-6">
         {items.map(({ color, titulo, descripcion }) => (
           <article
             key={titulo}
@@ -22,10 +25,12 @@ export default function MisionVision() {
               aria-hidden="true"
             />
             <div className="flex flex-1 flex-col gap-4 px-8 pb-8 pt-16 text-neutral-1000">
-              <h2 className="font-heading text-[28px]/8 font-normal">
+              <h2 className="font-heading text-xl/6 font-normal lg:text-[28px]/8">
                 {titulo}
               </h2>
-              <p className="text-xl/6">{descripcion}</p>
+              <p className="text-base/5 font-medium lg:text-xl/6 lg:font-normal">
+                {descripcion}
+              </p>
             </div>
           </article>
         ))}
@@ -36,7 +41,7 @@ export default function MisionVision() {
         alt=""
         width={584}
         height={482}
-        className="shrink-0"
+        className="order-first h-auto w-full lg:order-0 lg:w-146 lg:shrink-0"
       />
     </section>
   );

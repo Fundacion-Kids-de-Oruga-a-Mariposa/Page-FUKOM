@@ -6,6 +6,7 @@ export const quienesSomos = {
   },
   valores: {
     titulo: "Nuestros valores",
+    pista: "Desliza para conocer nuestros valores",
     items: [
       {
         color: "verde",

@@ -6,7 +6,7 @@ import EquipoAliados from "@/features/quienes-somos/EquipoAliados";
 
 export default function QuienesSomos() {
   return (
-    <main className="flex flex-col gap-16 pb-16">
+    <main className="flex flex-col gap-10 pb-10 lg:gap-16 lg:pb-16">
       <Hero />
       <Valores />
       <MisionVision />
