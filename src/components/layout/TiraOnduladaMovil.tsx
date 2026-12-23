@@ -5,7 +5,7 @@ import Image from "next/image";
 // (429×90) va encima de la onda azul (429×127), alineada arriba a la izquierda.
 export default function TiraOnduladaMovil() {
   return (
-    <div className="relative bg-(--fondo-tira,transparent) lg:hidden">
+    <div className="relative -mt-px bg-(--fondo-tira,transparent) lg:hidden">
       <Image
         src="/images/footer/onda-movil-azul.svg"
         alt=""

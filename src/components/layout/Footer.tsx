@@ -52,7 +52,7 @@ function DatosContacto({ className }: { className: string }) {
 export default function Footer() {
   return (
     <div className="relative mt-auto">
-      <div className="hidden lg:block">
+      <div className="-mt-px hidden lg:block">
         <TiraOndulada />
       </div>
       <TiraOnduladaMovil />

@@ -7,7 +7,7 @@ import Cierre from "@/features/pintando-mi-futuro/Cierre";
 
 export default function PintandoMiFuturo() {
   return (
-    <main className="flex flex-col gap-16">
+    <main className="flex flex-col gap-10 lg:gap-16">
       <Hero />
       <QueEs />
       <Pilares />
