@@ -8,15 +8,15 @@ const { titulo, categorias } = aliados.nuestrosAliados;
 
 const logos: Record<string, { caja: string; imagen: string }> = {
   "universidad-distrital": {
-    caja: "w-[179.36px]",
+    caja: "w-[151px] lg:w-[179.36px]",
     imagen: "left-0 top-[-5.88%] h-[116.11%] w-full",
   },
   unir: {
-    caja: "w-[237px]",
+    caja: "w-[160px] lg:w-[237px]",
     imagen: "left-[-5.99%] top-[-82.16%] h-[266.87%] w-[112.28%]",
   },
   compensar: {
-    caja: "w-[204px]",
+    caja: "w-[163px] lg:w-[204px]",
     imagen: "left-[0.26%] top-[-45.63%] h-[191.25%] w-full",
   },
 };
@@ -26,13 +26,16 @@ export default function NuestrosAliados() {
   const categoria = categorias.find(({ id }) => id === activa) ?? categorias[0];
 
   return (
-    <section className="flex flex-col gap-8 px-10">
-      <h2 className="font-heading text-[56px]/16 font-extrabold text-neutral-1000">
+    <section className="flex flex-col gap-4 px-6 lg:gap-8 lg:px-10">
+      <h2 className="font-heading text-[32px]/10 font-extrabold text-neutral-1000 lg:text-[56px]/16">
         {titulo}
       </h2>
 
-      <div className="flex flex-col gap-6">
-        <div role="tablist" className="flex items-start gap-5">
+      <div className="flex flex-col gap-4 lg:gap-6">
+        <div
+          role="tablist"
+          className="-mr-6 flex items-start overflow-x-auto pr-6 lg:mr-0 lg:gap-5 lg:overflow-visible lg:pr-0"
+        >
           {categorias.map(({ id, etiqueta }) => {
             const seleccionada = id === activa;
             return (
@@ -44,7 +47,7 @@ export default function NuestrosAliados() {
                 aria-selected={seleccionada}
                 aria-controls="panel-aliados"
                 onClick={() => setActiva(id)}
-                className={`flex cursor-pointer flex-col gap-1 rounded-12 px-5 py-2 text-xl/6 font-semibold ${
+                className={`flex shrink-0 cursor-pointer flex-col gap-1 whitespace-nowrap rounded-12 px-5 py-1 text-base/5 font-semibold first:pl-0 lg:py-2 lg:text-xl/6 lg:first:pl-5 ${
                   seleccionada ? "text-neutral-1000" : "text-neutral-900"
                 }`}
               >
@@ -64,15 +67,15 @@ export default function NuestrosAliados() {
           role="tabpanel"
           id="panel-aliados"
           aria-labelledby={`pestana-${categoria.id}`}
-          className="flex items-start gap-6"
+          className="grid grid-cols-2 gap-3 lg:flex lg:items-start lg:gap-6"
         >
           {categoria.aliados.map(({ id, nombre, logo }) => (
             <div
               key={id}
-              className="rounded-12 border border-secondary px-4 py-2"
+              className="flex justify-center rounded-[8px] border-[0.667px] border-secondary px-[10.667px] py-[5.333px] lg:block lg:rounded-12 lg:border lg:px-4 lg:py-2"
             >
               <div
-                className={`relative h-14 overflow-hidden ${logos[id].caja}`}
+                className={`relative h-11.75 overflow-hidden lg:h-14 ${logos[id].caja}`}
               >
                 <Image
                   src={logo}
