@@ -6,6 +6,7 @@ export const equipo = {
   },
   nuestroEquipo: {
     titulo: "Nuestro equipo",
+    pista: "Desliza para conocer nuestro equipo",
     cerrar: "Cerrar",
     miembros: [
       {

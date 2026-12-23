@@ -7,12 +7,20 @@ export default function Hero() {
   return (
     <section className="relative flex h-120 flex-col justify-end overflow-clip px-10 pb-20 pt-10 lg:h-105">
       <Image
+        src="/images/hero-movil.png"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-bottom lg:hidden"
+      />
+      <Image
         src="/images/aliados/hero.png"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover object-bottom"
+        className="hidden object-cover object-bottom lg:block"
       />
       <div className="relative flex w-full flex-col gap-5 text-neutral-1000 lg:w-328">
         <h1 className="font-heading text-[40px]/12 font-extrabold lg:text-[56px]/16">
