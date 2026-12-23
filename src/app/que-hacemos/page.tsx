@@ -7,7 +7,7 @@ import Servicios from "@/features/que-hacemos/Servicios";
 
 export default function QueHacemos() {
   return (
-    <main className="flex flex-col gap-16 pb-16">
+    <main className="flex flex-col gap-10 pb-10 lg:gap-16 lg:pb-16">
       <Hero />
       <Ecosistema />
       <Diferentes />
