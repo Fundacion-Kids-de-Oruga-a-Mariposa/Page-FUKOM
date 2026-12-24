@@ -7,7 +7,7 @@ import Cierre from "@/features/fukom-en-la-mesa/Cierre";
 
 export default function FukomEnLaMesa() {
   return (
-    <main className="flex flex-col gap-16">
+    <main className="flex flex-col gap-10 lg:gap-16">
       <Hero />
       <QueEs />
       <Pilares />
