@@ -72,6 +72,14 @@ export const columnasMenu: SeccionMenu[][] = [
 const buscarSeccion = (titulo: string) =>
   columnasMenu.flat().find((seccion) => seccion.titulo === titulo)!;
 
+export const seccionesMenuMovil: SeccionMenu[] = [
+  "Quiénes somos",
+  "Qué hacemos",
+  "Únete",
+  "InspirARTE FUKOM",
+  "Blog",
+].map(buscarSeccion);
+
 export const columnasFooter: SeccionMenu[][] = [
   [buscarSeccion("Quiénes somos"), buscarSeccion("Únete")],
   [

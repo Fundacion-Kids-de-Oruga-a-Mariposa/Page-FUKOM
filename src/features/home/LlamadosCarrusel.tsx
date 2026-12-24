@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { home } from "@/content/home";
@@ -30,6 +36,12 @@ function suscribirMovimiento(avisar: () => void) {
   return () => consulta.removeEventListener("change", avisar);
 }
 
+function suscribirEscritorio(avisar: () => void) {
+  const consulta = window.matchMedia("(min-width: 1024px)");
+  consulta.addEventListener("change", avisar);
+  return () => consulta.removeEventListener("change", avisar);
+}
+
 export default function LlamadosCarrusel() {
   const seccion = useRef<HTMLElement>(null);
   const [indice, setIndice] = useState(0);
@@ -39,6 +51,13 @@ export default function LlamadosCarrusel() {
   const sinMovimiento = useSyncExternalStore(
     suscribirMovimiento,
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+
+  // En móvil las tarjetas van apiladas, sin carrusel ni fotos.
+  const esEscritorio = useSyncExternalStore(
+    suscribirEscritorio,
+    () => window.matchMedia("(min-width: 1024px)").matches,
     () => false,
   );
 
@@ -56,37 +75,39 @@ export default function LlamadosCarrusel() {
   }, []);
 
   useEffect(() => {
-    if (!visible || sinMovimiento) return;
+    if (!esEscritorio || !visible || sinMovimiento) return;
     const temporizador = setTimeout(() => {
       setIndice((i) => (i + 1) % total);
     }, INTERVALO_MS);
     return () => clearTimeout(temporizador);
-  }, [indice, visible, sinMovimiento, total]);
+  }, [indice, visible, sinMovimiento, esEscritorio, total]);
 
   return (
-    <section ref={seccion} className="flex items-start gap-6 bg-white px-10">
+    <section
+      ref={seccion}
+      className="flex items-start gap-6 bg-white px-6 lg:px-10"
+    >
       <div
-        className={`flex-[674] ${sinMovimiento ? "" : "overflow-clip"}`}
-        style={sinMovimiento ? undefined : { height: ALTO }}
+        className={`w-full lg:flex-674 ${sinMovimiento ? "" : "lg:h-160 lg:overflow-clip"}`}
       >
         <div
-          className={`flex flex-col transition-transform duration-700 ease-in-out motion-reduce:transition-none`}
-          style={{
-            gap: SEPARACION,
-            transform: sinMovimiento
-              ? undefined
-              : `translateY(${-indice * (ALTO + SEPARACION)}px)`,
-          }}
+          className="flex flex-col gap-6 lg:translate-y-(--desplazamiento) lg:transition-transform lg:duration-700 lg:ease-in-out motion-reduce:transition-none"
+          style={
+            {
+              "--desplazamiento": sinMovimiento
+                ? "0px"
+                : `${-indice * (ALTO + SEPARACION)}px`,
+            } as CSSProperties
+          }
         >
           {items.map(
             ({ color, icono, titulo, descripcion, boton, href }, i) => (
               <article
                 key={titulo}
-                inert={!sinMovimiento && i !== indice}
-                className={`flex shrink-0 flex-col justify-between rounded-24 shadow-[0px_1px_6px_1px_rgba(0,0,0,0.2),0px_0px_0px_1px_rgba(0,0,0,0.08)] ${
-                  color === "amarillo" ? "p-10" : "p-8"
+                inert={esEscritorio && !sinMovimiento && i !== indice}
+                className={`flex h-120 shrink-0 flex-col justify-between rounded-24 p-8 shadow-[0px_1px_6px_1px_rgba(0,0,0,0.2),0px_0px_0px_1px_rgba(0,0,0,0.08)] lg:h-160 ${
+                  color === "amarillo" ? "lg:p-10" : ""
                 } ${fondos[color]}`}
-                style={{ height: ALTO }}
               >
                 <div
                   className={`flex items-center justify-center rounded-20 ${cajasIcono[color]}`}
@@ -102,10 +123,12 @@ export default function LlamadosCarrusel() {
 
                 <div className="flex flex-col items-start gap-8">
                   <div className="flex flex-col gap-3 text-neutral-1000">
-                    <h2 className="font-heading text-[64px]/[76px] font-extrabold">
+                    <h2 className="font-heading text-[32px]/10 font-extrabold lg:text-[64px]/[76px]">
                       {titulo}
                     </h2>
-                    <p className="text-[28px]/9 font-medium">{descripcion}</p>
+                    <p className="text-xl/6 font-medium lg:text-[28px]/9">
+                      {descripcion}
+                    </p>
                   </div>
                   <Button variant="secundario" href={href}>
                     {boton}
@@ -125,7 +148,7 @@ export default function LlamadosCarrusel() {
       </div>
 
       <div
-        className="relative flex-[662] overflow-hidden rounded-24"
+        className="relative hidden flex-662 overflow-hidden rounded-24 lg:block"
         style={{ height: ALTO }}
       >
         {imagenes.map((imagen, i) => (

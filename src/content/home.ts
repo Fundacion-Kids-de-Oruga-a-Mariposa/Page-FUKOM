@@ -46,6 +46,7 @@ export const home = {
     zonas: [
       {
         id: "soacha",
+        etiquetaCorta: "Soacha",
         titulo: "Nuestra trayectoria en Soacha",
         etiquetaAccesible: "Ver cifras de Soacha",
         cifras: [
@@ -63,6 +64,7 @@ export const home = {
       },
       {
         id: "alpes",
+        etiquetaCorta: "Los Alpes",
         titulo: "Los Alpes, Ciudad Bolívar",
         etiquetaAccesible: "Ver cifras de Los Alpes, Ciudad Bolívar",
         cifras: [

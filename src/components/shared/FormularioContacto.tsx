@@ -119,7 +119,7 @@ export default function FormularioContacto({
           setErrores((actuales) => ({ ...actuales, [campo.name]: undefined }));
         }
       }}
-      className="flex flex-1 flex-col gap-6 rounded-24 bg-white p-6 shadow-[0px_1px_6px_1px_rgba(0,0,0,0.2),0px_0px_0px_1px_rgba(0,0,0,0.08)]"
+      className="flex flex-col gap-6 rounded-24 bg-white p-6 lg:flex-1 shadow-[0px_1px_6px_1px_rgba(0,0,0,0.2),0px_0px_0px_1px_rgba(0,0,0,0.08)]"
     >
       <div className="flex flex-col gap-6">
         <Campo
@@ -131,7 +131,7 @@ export default function FormularioContacto({
           <input type="text" autoComplete="name" {...propiedades("nombre")} />
         </Campo>
 
-        <div className="flex gap-6">
+        <div className="flex flex-col gap-6 lg:flex-row">
           <Campo prefijo={prefijo} nombre="cargo" etiqueta={formulario.cargo}>
             <input
               type="text"
@@ -161,7 +161,7 @@ export default function FormularioContacto({
           <input type="email" autoComplete="email" {...propiedades("correo")} />
         </Campo>
 
-        <div className="flex items-start gap-6">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
           <Campo
             prefijo={prefijo}
             nombre="telefono"
@@ -249,7 +249,7 @@ export default function FormularioContacto({
 
         <button
           type="submit"
-          className="w-fit cursor-pointer rounded-12 bg-secondary px-6 py-4 text-xl/6 font-semibold text-white hover:bg-secondary-400"
+          className="w-full cursor-pointer rounded-12 bg-secondary px-4 py-3 text-base/5 font-medium text-white hover:bg-secondary-400 lg:w-fit lg:px-6 lg:py-4 lg:text-xl/6 lg:font-semibold"
         >
           {formulario.enviar}
         </button>

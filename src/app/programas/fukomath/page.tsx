@@ -5,7 +5,7 @@ import Cierre from "@/features/fukomath/Cierre";
 
 export default function Fukomath() {
   return (
-    <main className="flex flex-col gap-16">
+    <main className="flex flex-col gap-10 lg:gap-16">
       <Hero />
       <QueEs />
       <Promueve />

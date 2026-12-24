@@ -7,10 +7,12 @@ import Solicitud from "@/features/aliados/Solicitud";
 
 export default function AliadosEstrategicos() {
   return (
-    <main className="flex flex-col gap-16 pb-16">
+    <main className="flex flex-col gap-10 pb-10 lg:gap-16 lg:pb-16">
       <Hero />
-      <NuestrosAliados />
-      <Destacado />
+      <div className="flex flex-col gap-4 lg:gap-16">
+        <NuestrosAliados />
+        <Destacado />
+      </div>
       <Beneficios />
       <Contribucion />
       <Solicitud />

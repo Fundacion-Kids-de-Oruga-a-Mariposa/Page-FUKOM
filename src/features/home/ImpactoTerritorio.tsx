@@ -1,10 +1,31 @@
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { home } from "@/content/home";
+import ZonasMovil from "./ZonasMovil";
 
 const { titulo, descripcion, accion, zonas } = home.impacto;
 
-// Capas del mapa, con las medidas de Figma dentro de un lienzo de 499 x 800
+// Capas del mapa, con las medidas de Figma dentro de un lienzo de 499 x 800.
+// Se pintan en porcentajes para que el mapa escale con su contenedor.
+const LIENZO_ANCHO = 499;
+const LIENZO_ALTO = 800;
+
+const enPorcentaje = ({
+  x,
+  y,
+  w,
+  h,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}) => ({
+  left: `${(x / LIENZO_ANCHO) * 100}%`,
+  top: `${(y / LIENZO_ALTO) * 100}%`,
+  width: `${(w / LIENZO_ANCHO) * 100}%`,
+  height: `${(h / LIENZO_ALTO) * 100}%`,
+});
 const capasMapa = [
   { src: "/images/mapa/bogota.svg", x: 128.01, y: 0.45, w: 370.52, h: 799.1 },
   {
@@ -56,17 +77,17 @@ const estilosZona = {
 
 export default function ImpactoTerritorio() {
   return (
-    <section className="group/mapa flex items-start gap-6 overflow-clip bg-white px-10">
-      <div className="relative flex flex-[684] flex-col items-start gap-5 p-8">
-        <div className="flex flex-col gap-5">
-          <h2 className="font-heading text-[56px]/16 font-extrabold text-neutral-1000">
+    <section className="group/mapa flex flex-col gap-6 overflow-clip bg-white px-6 lg:flex-row lg:items-start lg:px-10">
+      <div className="relative flex flex-col items-start gap-4 lg:flex-684 lg:gap-5 lg:p-8">
+        <div className="flex flex-col gap-4 lg:gap-5">
+          <h2 className="font-heading text-[32px]/10 font-extrabold text-neutral-1000 lg:text-[56px]/16">
             {titulo}
           </h2>
-          <p className="text-[28px]/9 font-medium text-[#858585]">
+          <p className="text-base/5 font-normal text-neutral-900 lg:text-[28px]/9 lg:font-medium lg:text-[#858585]">
             {descripcion}
           </p>
         </div>
-        <Button variant="secundario" href={accion.href}>
+        <Button variant="secundario" href={accion.href} compactoEnMovil>
           {accion.texto}
           <Image
             src="/icons/chevron.svg"
@@ -77,7 +98,7 @@ export default function ImpactoTerritorio() {
           />
         </Button>
 
-        <div className="pointer-events-none absolute inset-x-8 top-full">
+        <div className="pointer-events-none absolute inset-x-8 top-full hidden lg:block">
           {zonas.map(({ id, titulo: tituloZona, cifras }) => (
             <div
               key={id}
@@ -114,32 +135,41 @@ export default function ImpactoTerritorio() {
         </div>
       </div>
 
-      <div className="flex flex-[652] items-center justify-center rounded-24 p-4">
+      <ZonasMovil
+        zonas={zonas.map(({ id, titulo: t, etiquetaCorta, cifras }) => ({
+          id,
+          etiqueta: etiquetaCorta,
+          titulo: t,
+          cifras,
+        }))}
+      />
+
+      <div className="flex items-center justify-center rounded-24 lg:flex-652 lg:p-4">
         <div
           role="img"
           aria-label="Mapa de Bogotá D.C., Ciudad Bolívar y Soacha"
-          className="relative h-[800px] w-[499px] shrink-0 overflow-clip"
+          className="relative aspect-499/800 w-full shrink-0 overflow-clip lg:w-124.75"
         >
-          {capasMapa.map(({ src, x, y, w, h }, i) => (
+          {capasMapa.map(({ src, ...medidas }, i) => (
             <Image
               key={i}
               src={src}
               alt=""
-              width={w}
-              height={h}
+              width={medidas.w}
+              height={medidas.h}
               className="absolute max-w-none"
-              style={{ left: x, top: y, width: w, height: h }}
+              style={enPorcentaje(medidas)}
             />
           ))}
 
-          {zonasActivas.map(({ zona, x, y, w, h }, i) => (
+          {zonasActivas.map(({ zona, ...medidas }, i) => (
             <button
               key={i}
               type="button"
               data-zona={zona}
               aria-label={zonas.find((z) => z.id === zona)?.etiquetaAccesible}
-              className="absolute cursor-pointer rounded-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-1000"
-              style={{ left: x, top: y, width: w, height: h }}
+              className="absolute hidden cursor-pointer rounded-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-1000 lg:block"
+              style={enPorcentaje(medidas)}
             />
           ))}
         </div>
